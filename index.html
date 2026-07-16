@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mundial 2026</title>
+
+    <style>
+        body {
+            background-color: #e0f7fa;
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #8b0000;
+        }
+
+        .botao {
+            background-color: #006600;
+            color: white;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            border: none;
+        }
+
+        .botao:hover {
+            background-color: #008000;
+        }
+
+        .jogo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            margin-top: 30px;
+        }
+
+        .jogador img {
+            width: 180px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .centro {
+            min-width: 350px;
+        }
+
+        #tempo {
+            font-size: 25px;
+            color: red;
+            font-weight: bold;
+        }
+
+        #resultado {
+            font-size: 22px;
+            color: darkblue;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🏆 Mundial 2026</h1>
+
+<div class="jogo">
+
+    <!-- Messi -->
+    <div class="jogador">
+        <img src="https://i.pinimg.com/474x/29/a2/63/29a2635076c9486504a734421448d19a.jpg">
+        <h3>🇦🇷 - Messi</h3>
+    </div>
+
+    <div class="centro">
+
+        <p><strong>Portugal x Argentina</strong></p>
+
+        <h2>⏱️ Tempo: <span id="tempo">0</span>'</h2>
+
+        <h2>🇵🇹 - Portugal: <span id="gol-portugal">0</span></h2>
+        <h2>🇦🇷 - Argentina: <span id="gol-argentina">0</span></h2>
+
+        <button class="botao" onclick="iniciarJogo()">▶ Iniciar Jogo</button>
+
+        <br><br>
+
+        <button class="botao" onclick="goloPortugal()">⚽ Gol do Portugal</button>
+        <button class="botao" onclick="goloArgentina()">⚽ Gol da Argentina</button>
+
+        <p id="resultado"></p>
+
+    </div>
+
+    <!-- CR7 -->
+    <div class="jogador">
+        <img src="https://i.pinimg.com/236x/fc/16/9c/fc169c4de125f69c56bf67c9ef03d931.jpg">
+        <h3>🇵🇹 - CR7</h3>
+    </div>
+
+</div>
+
+<script>
+
+var golosPortugal = 0;
+var golosArgentina = 0;
+var minuto = 0;
+var jogo;
+
+function iniciarJogo(){
+
+    golosPortugal = 0;
+    golosArgentina = 0;
+    minuto = 0;
+
+    document.getElementById("gol-portugal").innerHTML = 0;
+    document.getElementById("gol-argentina").innerHTML = 0;
+    document.getElementById("tempo").innerHTML = 0;
+    document.getElementById("resultado").innerHTML = "⚽ Jogo começou!";
+
+    clearInterval(jogo);
+
+    jogo = setInterval(function(){
+
+        minuto++;
+        document.getElementById("tempo").innerHTML = minuto;
+
+        // Chance de gol
+        var evento = Math.floor(Math.random() * 10);
+
+        if(evento == 1){
+            golosPortugal++;
+            document.getElementById("gol-portugal").innerHTML = golosPortugal;
+            alert("⚽ GOOOOOOL DE PORTUGAL!");
+        }
+
+        if(evento == 2){
+            golosArgentina++;
+            document.getElementById("gol-argentina").innerHTML = golosArgentina;
+            alert("⚽ GOOOOOOL DA ARGENTINA!");
+        }
+
+        // Fim do jogo
+        if(minuto >= 90){
+
+            clearInterval(jogo);
+
+            if(golosPortugal > golosArgentina){
+                document.getElementById("resultado").innerHTML =
+                "🏆 Portugal venceu por " + golosPortugal + " x " + golosArgentina + "!";
+            }
+
+            else if(golosArgentina > golosPortugal){
+                document.getElementById("resultado").innerHTML =
+                "🏆 Argentina venceu por " + golosArgentina + " x " + golosPortugal + "!";
+            }
+
+            else{
+                document.getElementById("resultado").innerHTML =
+                "🤝 Empate em " + golosPortugal + " x " + golosArgentina + "!";
+            }
+
+        }
+
+    },1000);
+
+}
+
+function goloPortugal(){
+    golosPortugal++;
+    document.getElementById("gol-portugal").innerHTML = golosPortugal;
+}
+
+function goloArgentina(){
+    golosArgentina++;
+    document.getElementById("gol-argentina").innerHTML = golosArgentina;
+}
+
+</script>
+
+</body>
+</html>
